@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎁</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at bottom,#0b0d2a,#000);
+  font-family:Segoe UI,sans-serif;
+  color:#fff;
+  overflow:hidden;
+}
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+.screen.active{display:flex}
+.card{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  padding:35px 30px;
+  border-radius:22px;
+  max-width:420px;
+  width:100%;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+  animation:pop 1s ease;
+}
+h1{font-size:2.3rem;margin-bottom:10px}
+p{font-size:1.15rem;line-height:1.7}
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff4e50,#f9d423);
+  font-weight:bold;
+}
+.gift{
+  font-size:5rem;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+img{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #fff;
+  margin-bottom:15px;
+}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/8v1z5d.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fw"></canvas>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <div class="card">
+    <h1>🎉 Happy Birthday</h1>
+    <p>
+      To <b>WOOLFA</b> 💙<br><br>
+      I have a gift for you 🎁
+    </p>
+    <button onclick="go(2)">Open</button>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <div class="card">
+    <p>Tap to open your gift 🎁</p>
+    <div class="gift" onclick="go(3)">🎁</div>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+  <div class="card">
+    <img src="photo.jpg">
+    <h1>🎂 Happy Birthday 🎉</h1>
+    <p>
+      Aaj ka din sirf normal nahi hai ✨<br>
+      Kyunki aaj wo insaan paida hua<br>
+      jo har jagah apni vibe chhod deta hai 😎<br><br>
+
+      May your life be full of smiles,<br>
+      wins, and good energy 💙<br><br>
+
+      Keep shining & stay awesome 🔥<br><br>
+
+      — From someone who cares 🤍
+    </p>
+  </div>
+</div>
+
+<script>
+const music=document.getElementById("music");
+
+function go(n){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+  music.play().catch(()=>{});
+  if(n===3) fireworks();
+}
+
+/* FIREWORKS */
+const c=document.getElementById("fw");
+const x=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+let p=[];
+function r(a,b){return Math.random()*(b-a)+a}
+function boom(){
+  for(let i=0;i<60;i++){
+    p.push({x:r(0,c.width),y:r(0,c.height/2),dx:r(-3,3),dy:r(-3,3),l:80,c:`hsl(${r(0,360)},100%,60%)`});
+  }
+}
+function fireworks(){
+  setInterval(boom,1200);
+  (function anim(){
+    x.clearRect(0,0,c.width,c.height);
+    p.forEach((e,i)=>{
+      e.x+=e.dx;e.y+=e.dy;e.l--;
+      x.fillStyle=e.c;
+      x.fillRect(e.x,e.y,2,2);
+      if(e.l<=0)p.splice(i,1);
+    });
+    requestAnimationFrame(anim);
+  })();
+}
+</script>
+
+</body>
+</html>
